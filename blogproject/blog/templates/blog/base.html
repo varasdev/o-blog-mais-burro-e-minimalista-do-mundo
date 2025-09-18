@@ -1,0 +1,24 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Blog Simples{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'blog/styles.css' %}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>{% block header %}Blog Simples{% endblock %}</h1>
+            <nav class="nav">
+                {% block nav %}
+                <a href="{% url 'criar_post' %}">Novo Post</a>
+                <a href="{% url 'logout' %}">Sair</a>
+                {% endblock %}
+            </nav>
+        </div>
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

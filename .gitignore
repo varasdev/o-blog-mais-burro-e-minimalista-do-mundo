@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.eggs/
+
+# Environments
+.venv/
+.env
+.env.*
+
+# Django
+staticfiles/
+media/
+*.log
+
+# SQLite database (dev only)
+db.sqlite3
+
+debug.log
+
+# IDEs/Editors
+.vscode/
+.idea/
+*.code-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+
+# Migrations cache (keep migrations files themselves)
+**/__pycache__/

@@ -1,0 +1,14 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Login · Blog Simples{% endblock %}
+{% block header %}Login{% endblock %}
+{% block nav %}{% endblock %}
+
+{% block content %}
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Entrar</button>
+    <a href="/" class="btn-link">Voltar</a>
+</form>
+{% endblock %}

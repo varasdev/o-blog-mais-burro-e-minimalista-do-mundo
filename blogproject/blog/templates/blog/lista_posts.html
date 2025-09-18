@@ -1,0 +1,22 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Lista de Posts · Blog Simples{% endblock %}
+{% block header %}Posts{% endblock %}
+
+{% block content %}
+    {% for post in posts %}
+        <article class="post">
+            <h2>{{ post.titulo }}</h2>
+            <p>{{ post.conteudo }}</p>
+            <small>Por {{ post.autor }} em {{ post.data_criacao }}</small>
+            <div class="actions">
+                {% if post.autor == user %}
+                    <a href="{% url 'editar_post' post.pk %}">Editar</a>
+                    <a href="{% url 'excluir_post' post.pk %}">Excluir</a>
+                {% endif %}
+            </div>
+        </article>
+    {% empty %}
+        <p>Nenhum post ainda. Que tal <a href="{% url 'criar_post' %}">criar o primeiro</a>?</p>
+    {% endfor %}
+{% endblock %}

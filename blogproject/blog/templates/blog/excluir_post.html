@@ -1,0 +1,15 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Excluir Post · Blog Simples{% endblock %}
+{% block header %}Excluir Post{% endblock %}
+
+{% block content %}
+    <article class="post">
+        <p>Tem certeza que deseja excluir "{{ post.titulo }}"?</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit">Sim, excluir</button>
+            <a href="{% url 'lista_posts' %}" class="btn-link">Cancelar</a>
+        </form>
+    </article>
+{% endblock %}
